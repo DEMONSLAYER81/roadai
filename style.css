@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap');
+
+:root {
+  --asphalte: #1B2230;
+  --bitume: #242D3D;
+  --bitume-clair: #2E384B;
+  --bord: #3A4660;
+  --blanc: #EEF1F5;
+  --gris: #A3AEC2;
+  --jaune: #F2C230;
+  --vert: #3DDC97;
+  --bleu: #4F9BFF;
+  --orange: #FF9F43;
+  --rouge: #FF5A5F;
+}
+
+/* ---------- base ---------- */
+html, body, .stApp, .stMarkdown, button, input, label, p, li {
+  font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+}
+.stApp {
+  background:
+    radial-gradient(900px 420px at 85% -120px, rgba(79, 155, 255, 0.16), transparent 70%),
+    var(--asphalte);
+  color: var(--blanc);
+}
+h1, h2, h3, h4 {
+  font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif !important;
+  letter-spacing: 0.005em;
+  color: var(--blanc);
+}
+p, li { font-size: 1.02rem; line-height: 1.55; }
+header[data-testid="stHeader"] { display: none !important; }
+[data-testid="stToolbar"], #MainMenu, footer { display: none !important; }
+.block-container { padding-top: 2rem; max-width: 1180px; }
+
+/* ---------- barre du haut ---------- */
+.barre {
+  display: flex; align-items: center; gap: 14px;
+  padding: 6px 0 14px;
+}
+.barre .nom {
+  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700;
+  font-size: 1.6rem; color: var(--blanc);
+}
+.barre .nom b { color: var(--jaune); font-weight: 700; }
+.etat-modele {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(61, 220, 151, 0.12); color: var(--vert);
+  font-size: 0.92rem; font-weight: 500;
+}
+.etat-modele::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vert);
+}
+
+/* ---------- onglets = navigation ---------- */
+[data-baseweb="tab-list"] {
+  gap: 6px; border-bottom: 1px solid var(--bord);
+}
+button[data-baseweb="tab"] {
+  font-family: 'Barlow Semi Condensed', sans-serif !important;
+  font-size: 1.12rem !important; font-weight: 600;
+  padding: 10px 16px !important; color: var(--gris) !important;
+  background: transparent !important;
+}
+button[data-baseweb="tab"] p { font-size: 1.12rem !important; font-family: 'Barlow Semi Condensed', sans-serif !important; }
+button[data-baseweb="tab"][aria-selected="true"], button[data-baseweb="tab"][aria-selected="true"] p { color: var(--blanc) !important; }
+[data-baseweb="tab-highlight"] { background-color: var(--jaune) !important; height: 3px !important; }
+[data-baseweb="tab-border"] { display: none; }
+
+/* ---------- héros ---------- */
+.heros { display: grid; grid-template-columns: 1fr 1.05fr; gap: 36px; align-items: center; margin: 18px 0 8px; }
+.heros h1 {
+  font-size: clamp(2.4rem, 4.6vw, 3.7rem) !important; line-height: 1.02; margin: 0 0 14px; padding: 0;
+  font-weight: 700;
+}
+.heros .chapeau { color: var(--gris); font-size: 1.12rem; max-width: 34em; margin: 0; }
+.heros .route { width: 100%; border-radius: 14px; display: block; }
+@media (max-width: 860px) { .heros { grid-template-columns: 1fr; } }
+
+/* animation unique : le cadre de détection se verrouille sur la voiture */
+.route .crochet { stroke-dasharray: 60; stroke-dashoffset: 60; animation: tracer 0.7s ease-out 0.35s forwards; }
+.route .etiq { opacity: 0; animation: apparaitre 0.35s ease-out 1.05s forwards; }
+@keyframes tracer { to { stroke-dashoffset: 0; } }
+@keyframes apparaitre { to { opacity: 1; } }
+
+/* ---------- zones (conteneurs) ---------- */
+[class*="st-key-zone"] {
+  background: var(--bitume); border: 1px solid var(--bord); border-radius: 14px;
+  padding: 18px 20px 20px;
+}
+.titre-zone { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; }
+.titre-zone h3 { margin: 0 !important; padding: 0 !important; font-size: 1.45rem !important; }
+.titre-zone .pastille {
+  width: 34px; height: 34px; flex: none; display: grid; place-items: center;
+  border-radius: 50%; font-weight: 700; font-size: 1.05rem; color: var(--asphalte);
+}
+.zone-texte { color: var(--gris); margin: 2px 0 12px; font-size: 0.98rem; }
+.conseil { color: var(--gris); font-size: 0.92rem; margin: 6px 0 0; }
+.conseil b { color: var(--blanc); font-weight: 500; }
+
+/* ---------- dépôt de fichier ---------- */
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--bitume-clair) !important; border: 1.5px dashed var(--bord) !important;
+  border-radius: 12px !important;
+}
+[data-testid="stFileUploaderDropzone"]:hover { border-color: var(--jaune) !important; }
+[data-testid="stFileUploaderDropzoneInstructions"] span,
+[data-testid="stFileUploaderDropzoneInstructions"] small { display: none; }
+[data-testid="stFileUploaderDropzoneInstructions"] > div::after {
+  content: "Glissez une image ici (PNG, JPG)"; color: var(--gris); font-size: 0.98rem;
+}
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"] {
+  font-size: 0 !important; background: var(--jaune) !important; border: none !important;
+  border-radius: 8px !important; padding: 7px 16px !important; min-height: 0 !important;
+}
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"] * { font-size: 0 !important; }
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"]::after {
+  content: "Choisir une image"; font-size: 0.98rem; font-weight: 600; color: var(--asphalte);
+}
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"]:focus-visible { outline: 3px solid var(--blanc); outline-offset: 2px; }
+[data-testid="stFileChip"] { background: var(--bitume) !important; }
+
+/* ---------- cadre de détection (le résultat) ---------- */
+.cadre { margin: 10px 0 0; }
+.cadre .vue {
+  position: relative; border-radius: 6px; overflow: visible; line-height: 0;
+  padding: 10px; background: #12171F;
+}
+.cadre .vue img { width: 100%; height: auto; max-height: 420px; object-fit: contain; border-radius: 3px; }
+.cadre .c { position: absolute; width: 28px; height: 28px; border: 3px solid var(--etat); }
+.cadre .c1 { top: 0; left: 0; border-right: none; border-bottom: none; }
+.cadre .c2 { top: 0; right: 0; border-left: none; border-bottom: none; }
+.cadre .c3 { bottom: 0; left: 0; border-right: none; border-top: none; }
+.cadre .c4 { bottom: 0; right: 0; border-left: none; border-top: none; }
+.cadre .verrou { animation: verrouiller 0.45s ease-out both; }
+@keyframes verrouiller { from { transform: scale(1.06); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+.cadre .etiquette {
+  position: absolute; top: -16px; left: 14px; line-height: 1;
+  background: var(--etat); color: var(--asphalte);
+  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700; font-size: 1.15rem;
+  padding: 7px 12px; border-radius: 6px;
+}
+.verdict { margin: 16px 0 4px; font-size: 1.05rem; }
+.verdict b { color: var(--etat); font-weight: 600; }
+
+/* jauges de probabilité avec repère du seuil */
+.jauges { margin: 12px 0 4px; display: grid; gap: 10px; }
+.jauge { display: grid; grid-template-columns: 7.2em 1fr 4.2em; align-items: center; gap: 10px; font-size: 0.98rem; }
+.jauge .piste { position: relative; height: 10px; border-radius: 5px; background: var(--bitume-clair); }
+.jauge .rempli { position: absolute; inset: 0 auto 0 0; border-radius: 5px; }
+.jauge .seuil { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--blanc); opacity: 0.75; }
+.jauge em { font-style: normal; text-align: right; color: var(--blanc); font-variant-numeric: tabular-nums; }
+.legende-seuil { color: var(--gris); font-size: 0.86rem; margin-top: 2px; }
+
+.imagette { display: flex; gap: 14px; align-items: center; margin-top: 14px; color: var(--gris); font-size: 0.92rem; }
+.imagette img { width: 96px; height: 96px; image-rendering: pixelated; border-radius: 4px; border: 1px solid var(--bord); }
+
+.vide { color: var(--gris); border: 1.5px dashed var(--bord); border-radius: 12px; padding: 34px 18px; text-align: center; }
+
+/* ---------- comment ça marche ---------- */
+.etapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 10px 0 6px; }
+.etape { background: var(--bitume); border: 1px solid var(--bord); border-radius: 12px; padding: 16px; }
+.etape .num { color: var(--jaune); font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700; font-size: 1.6rem; }
+.etape h4 { margin: 2px 0 6px !important; font-size: 1.2rem !important; padding: 0 !important; }
+.etape p { color: var(--gris); font-size: 0.95rem; margin: 0; }
+@media (max-width: 860px) { .etapes { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- projet ---------- */
+.chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 18px; }
+.chiffre { border-left: 3px solid var(--jaune); padding: 4px 0 4px 14px; }
+.chiffre strong { display: block; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 2rem; line-height: 1.1; }
+.chiffre span { color: var(--gris); font-size: 0.95rem; }
+.versions { display: grid; gap: 12px; margin: 10px 0 8px; position: relative; }
+.version { display: grid; grid-template-columns: 6.5em 1fr 9.5em; align-items: center; gap: 12px; }
+.version .piste { position: relative; height: 22px; background: var(--bitume-clair); border-radius: 4px; }
+.version .rempli { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+.version .ligne90 { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--jaune); }
+.version .val { font-variant-numeric: tabular-nums; }
+.version .go { color: var(--vert); font-weight: 600; }
+.version .nogo { color: var(--rouge); font-weight: 600; }
+.note { color: var(--gris); font-size: 0.9rem; }
+.pied { color: var(--gris); font-size: 0.88rem; border-top: 1px solid var(--bord); margin-top: 34px; padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .route .crochet, .route .etiq, .cadre .verrou { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* ---------- widgets : couleurs forcées, même si le thème sombre n'est pas chargé ---------- */
+[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label,
+[data-testid="stRadio"] label p, [data-testid="stRadio"] label div,
+[data-testid="stCheckbox"] label p, .stToggle label p { color: var(--blanc) !important; }
+[data-testid="stRadio"] [role="radiogroup"] label > div:first-child {
+  background-color: var(--bitume-clair) !important; border: 2px solid var(--gris) !important;
+}
+[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) > div:first-child {
+  background-color: var(--asphalte) !important; border: 5px solid var(--jaune) !important;
+}
+[data-testid="stRadio"] [role="radiogroup"] label > div:first-child > div { background: transparent !important; }
+[data-testid="stPopover"] button {
+  background: var(--bitume-clair) !important; color: var(--blanc) !important;
+  border: 1px solid var(--bord) !important; border-radius: 8px !important;
+}
+[data-testid="stPopover"] button p, [data-testid="stPopover"] button span { color: var(--blanc) !important; }
+[data-testid="stPopover"] button:hover { border-color: var(--jaune) !important; }
+[data-testid="stPopoverBody"] { background: var(--bitume) !important; border: 1px solid var(--bord) !important; }
+[data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] div { color: var(--blanc); }
+[data-testid="stSlider"] [role="slider"] { background-color: var(--jaune) !important; box-shadow: none !important; }
+[data-testid="stSlider"] [data-testid="stSliderThumbValue"], [data-testid="stSlider"] [data-testid="stSliderTickBarMin"],
+[data-testid="stSlider"] [data-testid="stSliderTickBarMax"] { color: var(--blanc) !important; }
+[data-testid="stFileChip"] *, [data-testid="stFileChipName"] { color: var(--blanc) !important; }
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-borderlessIcon"] { color: var(--blanc) !important; }
+.stMarkdown, .stMarkdown li, .stMarkdown p { color: var(--blanc); }
+
+/* onglets (versions récentes de Streamlit) */
+[role="tablist"] { gap: 6px; border-bottom: 1px solid var(--bord); }
+[data-testid="stTab"] { padding: 10px 16px !important; }
+[data-testid="stTab"] p {
+  font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif !important; font-size: 1.12rem !important;
+  font-weight: 600; color: var(--gris) !important;
+}
+[data-testid="stTab"]:hover p { color: var(--blanc) !important; }
+[data-testid="stTab"][data-selected="true"] p { color: var(--blanc) !important; }
+[data-testid="stTab"] .react-aria-SelectionIndicator { background-color: var(--jaune) !important; }
+[data-testid="stTab"]:focus-visible { outline: 2px solid var(--jaune); outline-offset: 2px; }
+
+/* boutons radio (versions récentes) */
+[data-testid="stRadioOption"] p { color: var(--blanc) !important; }
+[data-testid="stRadioOption"] > div > div:first-child {
+  background-color: var(--bitume-clair) !important; border: 2px solid var(--gris) !important; box-shadow: none !important;
+}
+[data-testid="stRadioOption"][data-selected="true"] > div > div:first-child {
+  background-color: var(--asphalte) !important; border: 5px solid var(--jaune) !important;
+}
+[data-testid="stRadioOption"] > div > div:first-child > div { background: transparent !important; }

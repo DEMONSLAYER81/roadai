@@ -1,0 +1,10 @@
+# Bibliothèques nécessaires à l'application de démonstration.
+# IMPORTANT : scikit-learn et numpy doivent avoir EXACTEMENT les mêmes versions que dans Colab,
+# là où le modèle a été entraîné (voir LISEZMOI, étape 1). Remplacez les deux lignes ci-dessous
+# par les versions affichées dans Colab, par exemple : scikit-learn==1.6.1
+scikit-learn
+numpy
+streamlit>=1.46
+scikit-image
+opencv-python-headless
+joblib
